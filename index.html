@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恒拓二手工程机械 | 挖机 装载机 压路机现货销售</title>
+    <style>
+      :root {
+        --ink: #1f252d;
+        --steel: #3a424c;
+        --muted: #6a7280;
+        --line: #d8dde5;
+        --panel: #f5f6f8;
+        --paper: #ffffff;
+        --yellow: #f6b21a;
+        --yellow-dark: #c98200;
+        --success: #19734d;
+        --shadow: 0 20px 50px rgba(31, 37, 45, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+        background: var(--paper);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(31, 37, 45, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      .nav {
+        width: min(1160px, calc(100% - 32px));
+        min-height: 68px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--yellow);
+        color: var(--yellow);
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .brand small {
+        display: block;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus {
+        color: #fff;
+      }
+
+      .nav-call {
+        padding: 10px 16px;
+        background: var(--yellow);
+        color: #1b1b1b;
+        font-weight: 800;
+      }
+
+      .hero {
+        min-height: calc(100vh - 68px);
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(22, 25, 30, 0.88) 0%, rgba(22, 25, 30, 0.72) 46%, rgba(22, 25, 30, 0.28) 100%),
+          url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=82")
+            center / cover;
+        display: flex;
+        align-items: center;
+        padding: 76px 0 84px;
+      }
+
+      .hero-inner,
+      .section-inner {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero-content {
+        max-width: 680px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 18px;
+        color: var(--yellow);
+        font-weight: 800;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 36px;
+        height: 3px;
+        background: var(--yellow);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: clamp(38px, 6vw, 72px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 580px;
+        margin-bottom: 28px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 20px;
+        border: 1px solid transparent;
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .btn:hover,
+      .btn:focus {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: var(--yellow);
+        color: #171717;
+        box-shadow: 0 14px 28px rgba(246, 178, 26, 0.28);
+      }
+
+      .btn-secondary {
+        border-color: rgba(255, 255, 255, 0.45);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        max-width: 620px;
+        background: rgba(255, 255, 255, 0.22);
+        box-shadow: var(--shadow);
+      }
+
+      .stat {
+        padding: 18px;
+        background: rgba(31, 37, 45, 0.76);
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--yellow);
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .stat span {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+      }
+
+      section {
+        padding: 78px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 34px;
+      }
+
+      .section-kicker {
+        margin-bottom: 8px;
+        color: var(--yellow-dark);
+        font-weight: 900;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .section-note {
+        max-width: 440px;
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .inventory {
+        background: var(--panel);
+      }
+
+      .equipment-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .equipment-card {
+        overflow: hidden;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 26px rgba(31, 37, 45, 0.08);
+      }
+
+      .equipment-image {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background: #c6ccd4;
+      }
+
+      .equipment-image img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .tag {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        padding: 6px 10px;
+        background: var(--success);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .equipment-body {
+        padding: 18px;
+      }
+
+      .equipment-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      h3 {
+        margin-bottom: 0;
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      .price {
+        color: var(--yellow-dark);
+        font-size: 18px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .specs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 0;
+        color: var(--muted);
+        font-size: 14px;
+        list-style: none;
+      }
+
+      .card-link {
+        display: inline-flex;
+        color: var(--ink);
+        font-weight: 900;
+        border-bottom: 2px solid var(--yellow);
+      }
+
+      .advantages {
+        background: #fff;
+      }
+
+      .advantage-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .advantage-item {
+        min-height: 210px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      }
+
+      .advantage-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        background: var(--yellow);
+        color: #181818;
+        font-size: 24px;
+        font-weight: 900;
+      }
+
+      .advantage-item p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .process {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .process .section-kicker,
+      .process h2 {
+        color: #fff;
+      }
+
+      .process .section-note {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .step {
+        padding: 28px;
+        background: #2b323b;
+      }
+
+      .step-number {
+        display: block;
+        margin-bottom: 22px;
+        color: var(--yellow);
+        font-size: 34px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .contact {
+        background:
+          linear-gradient(90deg, rgba(245, 246, 248, 0.96), rgba(245, 246, 248, 0.86)),
+          url("https://images.unsplash.com/photo-1581094488379-6a10d732dbd3?auto=format&fit=crop&w=1600&q=80")
+            center / cover;
+      }
+
+      .contact-panel {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 34px;
+        align-items: stretch;
+      }
+
+      .contact-main,
+      .contact-info {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow);
+      }
+
+      .contact-main {
+        padding: 38px;
+      }
+
+      .contact-main p {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .contact .btn-secondary {
+        border-color: var(--ink);
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .copy-tip {
+        min-height: 24px;
+        margin-top: 14px;
+        color: var(--success);
+        font-weight: 800;
+      }
+
+      .contact-info {
+        padding: 30px;
+      }
+
+      .info-list {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+      }
+
+      .info-row {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .info-row:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .info-row dt {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .info-row dd {
+        margin: 4px 0 0;
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .site-footer {
+        padding: 24px 0;
+        background: #15191e;
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 14px;
+      }
+
+      .footer-inner {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          min-height: 64px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          background:
+            linear-gradient(180deg, rgba(22, 25, 30, 0.9) 0%, rgba(22, 25, 30, 0.66) 78%),
+            url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=82")
+              center / cover;
+          padding: 68px 0;
+        }
+
+        .section-head,
+        .contact-panel,
+        .footer-inner {
+          display: block;
+        }
+
+        .section-note {
+          margin-top: 14px;
+        }
+
+        .equipment-grid,
+        .advantage-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .contact-info {
+          margin-top: 22px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .nav {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .brand small {
+          display: none;
+        }
+
+        .nav-call {
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+
+        .hero-inner,
+        .section-inner,
+        .footer-inner {
+          width: min(100% - 24px, 1160px);
+        }
+
+        h1 {
+          font-size: 38px;
+        }
+
+        .hero-copy {
+          font-size: 16px;
+        }
+
+        .hero-actions,
+        .contact-actions {
+          display: grid;
+        }
+
+        .hero-stats,
+        .equipment-grid,
+        .advantage-grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        section {
+          padding: 56px 0;
+        }
+
+        .contact-main,
+        .contact-info,
+        .step,
+        .advantage-item {
+          padding: 22px;
+        }
+
+        .equipment-title {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .price {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="恒拓二手工程机械首页">
+          <span class="brand-mark">恒</span>
+          <span>
+            恒拓二手工程机械
+            <small>Used Construction Machinery</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#inventory">设备库存</a>
+          <a href="#advantages">服务优势</a>
+          <a href="#process">采购流程</a>
+          <a class="nav-call" href="tel:13800000000">138-0000-0000</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow">现货看车 价格透明</p>
+            <h1 id="hero-title">二手工程机械设备销售</h1>
+            <p class="hero-copy">
+              主营二手挖掘机、装载机、压路机、叉车等工程设备。支持现场试机、视频看车、手续核验与全国物流发车，帮你更稳地买到能干活的设备。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="tel:13800000000">电话咨询 138-0000-0000</a>
+              <button class="btn btn-secondary" type="button" data-copy-wechat>复制微信 UsedMachine888</button>
+            </div>
+            <div class="hero-stats" aria-label="经营数据">
+              <div class="stat">
+                <strong>80+</strong>
+                <span>台现货设备可选</span>
+              </div>
+              <div class="stat">
+                <strong>12年</strong>
+                <span>工程机械交易经验</span>
+              </div>
+              <div class="stat">
+                <strong>全国</strong>
+                <span>协助装车与物流</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inventory" id="inventory" aria-labelledby="inventory-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">HOT INVENTORY</p>
+              <h2 id="inventory-title">近期可看现货</h2>
+            </div>
+            <p class="section-note">
+              以下为样例库存信息，实际车况、价格和到店时间请电话或微信确认。
+            </p>
+          </div>
+
+          <div class="equipment-grid">
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=900&q=80" alt="二手履带挖掘机" />
+                <span class="tag">可试机</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>小松 PC200 挖掘机</h3>
+                  <span class="price">28.8万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2020年</li>
+                  <li>工时：4,860h</li>
+                  <li>吨位：20吨级</li>
+                  <li>状态：原装油漆</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&w=900&q=80" alt="二手轮式装载机" />
+                <span class="tag">手续齐全</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>柳工 856H 装载机</h3>
+                  <span class="price">15.6万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2019年</li>
+                  <li>工时：3,920h</li>
+                  <li>斗容：3.0m³</li>
+                  <li>状态：保养记录全</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1599586237745-45d52951fc08?auto=format&fit=crop&w=900&q=80" alt="二手压路机" />
+                <span class="tag">低工时</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>徐工 XS223 压路机</h3>
+                  <span class="price">18.2万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2021年</li>
+                  <li>工时：2,180h</li>
+                  <li>吨位：22吨</li>
+                  <li>状态：即买即用</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1581093804475-577d72e38aa0?auto=format&fit=crop&w=900&q=80" alt="二手叉车" />
+                <span class="tag">仓储常用</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>合力 3吨 柴油叉车</h3>
+                  <span class="price">4.8万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2020年</li>
+                  <li>工时：2,760h</li>
+                  <li>载重：3吨</li>
+                  <li>状态：门架正常</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1619025873875-59dfdd7bbbd6?auto=format&fit=crop&w=900&q=80" alt="二手推土机" />
+                <span class="tag">工程现货</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>山推 SD16 推土机</h3>
+                  <span class="price">22.5万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2018年</li>
+                  <li>工时：5,300h</li>
+                  <li>功率：160马力</li>
+                  <li>状态：底盘良好</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+
+            <article class="equipment-card">
+              <div class="equipment-image">
+                <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80" alt="二手随车吊" />
+                <span class="tag">可发外地</span>
+              </div>
+              <div class="equipment-body">
+                <div class="equipment-title">
+                  <h3>三一 12吨 随车吊</h3>
+                  <span class="price">31.9万起</span>
+                </div>
+                <ul class="specs">
+                  <li>年份：2020年</li>
+                  <li>里程：6.8万km</li>
+                  <li>吊重：12吨</li>
+                  <li>状态：车况整洁</li>
+                </ul>
+                <a class="card-link" href="#contact">询问车况</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="advantages" id="advantages" aria-labelledby="advantages-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">WHY US</p>
+              <h2 id="advantages-title">买二手机械，重点看可靠</h2>
+            </div>
+            <p class="section-note">
+              我们把车况、手续、物流和交付节点提前讲清楚，减少采购过程里的不确定。
+            </p>
+          </div>
+
+          <div class="advantage-grid">
+            <div class="advantage-item">
+              <div class="advantage-icon">验</div>
+              <h3>支持实地验机</h3>
+              <p>可现场试机、查看发动机、液压系统、底盘与关键结构件。</p>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">证</div>
+              <h3>设备手续齐全</h3>
+              <p>提供设备来源、转让资料和必要票据说明，交易流程更放心。</p>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">运</div>
+              <h3>协助全国物流</h3>
+              <p>根据设备尺寸和目的地安排装车、绑扎、运输与到货跟进。</p>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">保</div>
+              <h3>交付后支持</h3>
+              <p>提供基础保养建议、易损件采购渠道和后续设备置换咨询。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">PROCESS</p>
+              <h2 id="process-title">四步完成采购交付</h2>
+            </div>
+            <p class="section-note">
+              先确认需求，再核验车况和手续，签约付款后安排发车。
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <span class="step-number">01</span>
+              <h3>沟通需求</h3>
+              <p>说明预算、工况、品牌偏好和交付地区，匹配合适设备。</p>
+            </div>
+            <div class="step">
+              <span class="step-number">02</span>
+              <h3>看车试机</h3>
+              <p>支持现场看车或视频连线，重点确认核心部件状态。</p>
+            </div>
+            <div class="step">
+              <span class="step-number">03</span>
+              <h3>签约付款</h3>
+              <p>确认价格、设备信息、交付时间和双方责任后办理交易。</p>
+            </div>
+            <div class="step">
+              <span class="step-number">04</span>
+              <h3>装车发货</h3>
+              <p>协助物流装车、固定设备，并同步运输节点和到货情况。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-inner">
+          <div class="contact-panel">
+            <div class="contact-main">
+              <p class="section-kicker">CONTACT</p>
+              <h2 id="contact-title">现在询价，看近期到场设备</h2>
+              <p>
+                告诉我们你要干什么活、预算范围和所在地，我们会优先发你对应吨位、年份和价格区间的现货资料。
+              </p>
+              <div class="contact-actions">
+                <a class="btn btn-primary" href="tel:13800000000">拨打电话 138-0000-0000</a>
+                <button class="btn btn-secondary" type="button" data-copy-wechat>复制微信 UsedMachine888</button>
+              </div>
+              <div class="copy-tip" aria-live="polite"></div>
+            </div>
+
+            <dl class="contact-info info-list">
+              <div class="info-row">
+                <dt>联系电话</dt>
+                <dd>138-0000-0000</dd>
+              </div>
+              <div class="info-row">
+                <dt>微信咨询</dt>
+                <dd>UsedMachine888</dd>
+              </div>
+              <div class="info-row">
+                <dt>营业时间</dt>
+                <dd>周一至周日 8:30-18:30</dd>
+              </div>
+              <div class="info-row">
+                <dt>设备所在地</dt>
+                <dd>山东临沂工程机械市场</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© 2026 恒拓二手工程机械</span>
+        <span>二手设备信息以现场车况和双方确认为准</span>
+      </div>
+    </footer>
+
+    <script>
+      const wechatId = "UsedMachine888";
+      const copyButtons = document.querySelectorAll("[data-copy-wechat]");
+      const copyTip = document.querySelector(".copy-tip");
+
+      copyButtons.forEach((button) => {
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(wechatId);
+            if (copyTip) {
+              copyTip.textContent = `微信号 ${wechatId} 已复制`;
+            }
+            button.textContent = "微信号已复制";
+          } catch (error) {
+            if (copyTip) {
+              copyTip.textContent = `请手动添加微信：${wechatId}`;
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
